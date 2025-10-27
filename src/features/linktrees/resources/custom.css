@@ -1,0 +1,72 @@
+body {
+  padding-top: 56px;
+  background-color: #f3f4f6; /* abu lembut untuk latar belakang */
+  font-family: 'Poppins', sans-serif;
+  color: #1f2937;
+}
+
+/* Sidebar dengan gradasi */
+.sidebar {
+  height: calc(100vh - 56px);
+  position: fixed;
+  left: 0;
+  width: 250px;
+  background: linear-gradient(180deg, #4f46e5, #9333ea);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  color: white;
+}
+
+/* Area konten utama */
+.main-content {
+  margin-left: 250px;
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+/* Tautan navigasi */
+.nav-link {
+  color: #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Hover & active state */
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* Ikon di menu */
+.nav-link i {
+  margin-right: 10px;
+  width: 22px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Foto profil kecil */
+.profile-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+    background: linear-gradient(90deg, #4f46e5, #9333ea);
+  }
+  .main-content {
+    margin-left: 0;
+  }
+}
