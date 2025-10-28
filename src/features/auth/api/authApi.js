@@ -1,7 +1,7 @@
 import apiHelper from "../../../helpers/apiHelper";
 
 const authApi = (() => {
-  // Ambil base URL dari .env (pastikan file .env punya: VITE_DELCOM_BASEURL=https://open-api.delcom.org/api/v1)
+  // Ambil base URL dari variabel global atau .env
   const BASE_URL =
     (typeof DELCOM_BASEURL !== "undefined"
       ? DELCOM_BASEURL
@@ -24,12 +24,21 @@ const authApi = (() => {
       body: JSON.stringify({ name, email, password }),
     });
 
-    const { success, message } = await response.json();
-    if (!success) {
-      throw new Error(message);
+    const text = await response.text();
+    let json;
+
+    try {
+      json = text ? JSON.parse(text) : {};
+    } catch (err) {
+      throw new Error("Gagal membaca respon dari server (register)");
     }
 
-    return message;
+    const { success, message } = json;
+    if (!success) {
+      throw new Error(message || "Registrasi gagal");
+    }
+
+    return message || "Registrasi berhasil";
   }
 
   // ==============================
@@ -44,18 +53,25 @@ const authApi = (() => {
       body: JSON.stringify({ email, password }),
     });
 
-    const { success, message, data } = await response.json();
+    const text = await response.text();
+    let json;
 
-    if (!success) {
-      throw new Error(message);
+    try {
+      json = text ? JSON.parse(text) : {};
+    } catch (err) {
+      throw new Error("Gagal membaca respon dari server (login)");
     }
 
-    // data biasanya berisi token akses
+    const { success, message, data } = json;
+    if (!success) {
+      throw new Error(message || "Login gagal");
+    }
+
+    // data biasanya berisi token akses dan info user
     return data;
   }
 
-  
-  // Ekspor fungsi
+  // Ekspor fungsi API
   return {
     postRegister,
     postLogin,

@@ -6,10 +6,7 @@ export function showErrorDialog(message) {
     text: message,
     icon: "error",
     confirmButtonText: "Tutup",
-  }).then((result) => {
-    if (result.isConfirmed) {
-      Swal.close();
-    }
+    confirmButtonColor: "#d33",
   });
 }
 
@@ -19,10 +16,7 @@ export function showWarningDialog(message) {
     text: message,
     icon: "warning",
     confirmButtonText: "Tutup",
-  }).then((result) => {
-    if (result.isConfirmed) {
-      Swal.close();
-    }
+    confirmButtonColor: "#f39c12",
   });
 }
 
@@ -32,10 +26,7 @@ export function showSuccessDialog(message) {
     text: message,
     icon: "success",
     confirmButtonText: "Tutup",
-  }).then((result) => {
-    if (result.isConfirmed) {
-      Swal.close();
-    }
+    confirmButtonColor: "#3085d6",
   });
 }
 
@@ -47,6 +38,8 @@ export function showConfirmDialog(message) {
     showCancelButton: true,
     confirmButtonText: "Ya",
     cancelButtonText: "Tidak",
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
   });
 }
 
