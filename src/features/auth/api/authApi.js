@@ -54,6 +54,7 @@ const authApi = (() => {
     return data;
   }
 
+  
   // Ekspor fungsi
   return {
     postRegister,
